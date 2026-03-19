@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoKeyflow</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">AutoKeyflow</span>
+            </div>
+            <div class="mouse-position" id="mousePosition">
+                X: 0, Y: 0
+            </div>
+            <div class="header-actions">
+                <button class="btn" id="btnLang">EN</button>
+                <button class="btn btn-primary" id="btnNewTask" data-i18n="newTask">+ 新建任务</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="panel tasks-panel">
+                <div class="panel-header">
+                    <span class="panel-title" data-i18n="taskList">任务列表</span>
+                    <span class="task-count" id="taskCount">0 <span data-i18n="taskCount">个任务</span></span>
+                </div>
+                <div class="task-list" id="taskList">
+                    <div class="empty-state">
+                        <p data-i18n="noTasks">暂无任务，点击右上角新建</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel editor-panel" id="editorPanel">
+                <div class="panel-header">
+                    <span class="panel-title" id="editorTitle" data-i18n="newTask">新建任务</span>
+                    <button class="btn btn-danger btn-sm" id="btnCloseEditor">✕</button>
+                </div>
+                
+                <div class="editor-content">
+                    <input type="hidden" id="editId">
+                    
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="taskNameLabel">任务名称 *</label>
+                        <input type="text" class="form-input" id="editName" data-i18n-placeholder="taskNamePlaceholder" placeholder="输入任务名称">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="descriptionLabel">描述</label>
+                        <input type="text" class="form-input" id="editDesc" data-i18n-placeholder="descriptionPlaceholder" placeholder="任务描述（可选）">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="scheduleSettings">定时设置</label>
+                        <div class="schedule-row">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="enableSchedule">
+                                <span data-i18n="enableSchedule">启用定时执行</span>
+                            </label>
+                        </div>
+                        <div class="schedule-inputs" id="scheduleInputs" style="display: none;">
+                            <input type="number" class="form-input" id="scheduleValue" placeholder="1" min="1" style="width: 80px;">
+                            <select class="form-select" id="scheduleUnit" style="flex: 1;">
+                                <option value="second" data-i18n="second">秒</option>
+                                <option value="minute" data-i18n="minute">分</option>
+                                <option value="hour" data-i18n="hour">时</option>
+                                <option value="day" data-i18n="day">天</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="executionSteps">执行步骤</label>
+                        <div class="steps-container" id="stepsContainer"></div>
+                        
+                        <button class="btn btn-secondary btn-add-step" id="btnAddStep" data-i18n="addStep">
+                            + 添加步骤
+                        </button>
+                    </div>
+                    
+                    <div class="editor-actions">
+                        <button class="btn btn-primary" id="btnSave" data-i18n="save">保存</button>
+                        <button class="btn" id="btnCancel" data-i18n="cancel">取消</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel log-panel">
+            <div class="panel-header">
+                <span class="panel-title" data-i18n="logTitle">执行日志</span>
+                <button class="btn btn-sm" id="btnClearLog" data-i18n="clearLog">清空</button>
+            </div>
+            <div class="log-content" id="logContent">
+                <div class="log-entry">
+                    <span class="log-time">[System]</span>
+                    <span class="log-message">AutoKeyflow Ready</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="test-panel" id="testPanel">
+        <div class="test-header">
+            <span data-i18n="quickTest">快速测试</span>
+            <button class="btn btn-sm" id="btnToggleTest" data-i18n="collapse">收起</button>
+        </div>
+        <div class="test-content" id="testContent">
+            <div class="test-row">
+                <input type="text" class="form-input" id="testKeyInput" data-i18n-placeholder="keyPlaceholder" placeholder="按键，如: win+r">
+                <button class="btn" id="btnTestKey" data-i18n="testKey">测试按键</button>
+            </div>
+        </div>
+
+        <!-- 免责声明 -->
+        <div class="disclaimer">
+            <p data-i18n="disclaimer1">⚠️ 免责声明：本软件仅供学习和研究自动化技术使用。使用本软件产生的一切后果由用户自行承担。</p>
+            <p data-i18n="disclaimer2">请遵守相关法律法规，不得用于非法用途或侵犯他人权益。</p>
+        </div>
+    </div>
+
+    <script src="i18n.js"></script>
+    <script src="renderer.js"></script>
+</body>
+</html>
